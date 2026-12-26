@@ -256,7 +256,7 @@ Son satırdaki `OZET dogru=1 geri_bulma=… yanlis_alarm=…` notlandırma beti�
 
 ![Şekil 2](sekil/otegezegen_2.png)
 
-*Şekil 2. Sınıf ölçeğinde akış. TIC listesi 17 dilime bölünmektedir. Her grubun dilimi paralel BLS ile işlenmektedir. Aday dosyaları tek katalogda birleştirilmekte ve TOI listesiyle eşleştirilmektedir. Güçlü, eşleşmeyen ve bayraksız adaylar iki grup tarafından bağımsız olarak incelenmektedir. Bildirim yalnızca ek denetimlerden sonra yapılmaktadır.*
+*Şekil 2. Sınıf ölçeğinde akış. TIC listesi 17 dilime bölünmektedir. Her grubun dilimi paralel BLS ile işlenmektedir. Aday dosyaları tek katalogda birleştirilmekte ve TOI listesiyle eşleştirilmektedir. Güçlü, eşleşmeyen ve bayraksız adaylar, adayı bulan grup tarafından inceleme formuyla incelenmektedir. Bildirim yalnızca ek denetimlerden sonra yapılmaktadır.*
 
 ```bash
 python3 katalog_birlestir.py teslim/adaylar_grup*_s61.csv --toi toi.csv -o katalog_s61.csv
@@ -277,20 +277,20 @@ python3 inceleme_formu.py --katalog katalog_s61.csv --paket grup*.lcb --durum in
 
 Katalogda ayrıca "TOI geri bulma" oranı verilmektedir. Bu oran, dilimlerdeki bilinen TOI'lerden (periyodu 0,5–13 g olanlar) kaçının periyodunun ya da harmoniğinin bulunduğunu göstermektedir. Gerçek veride sınıf hattının duyarlılığı bu oranla ölçülmektedir.
 
-`inceleme_formu.py`, `incelenecek` durumundaki her aday için bir Markdown formu ve dört panelli bir tanı şekli üretmektedir. Şeklin panelleri şunlardır: ışık eğrisi, katlanmış eğri, tek/çift geçişler ve faz 0,5. Her aday, birbirinden bağımsız iki grup tarafından incelenmektedir. Formdaki kontrol listesi en sık görülen yanlış pozitif türlerini kapsamaktadır:
+`inceleme_formu.py`, `incelenecek` durumundaki her aday için bir Markdown formu ve dört panelli bir tanı şekli üretmektedir. Şeklin panelleri şunlardır: ışık eğrisi, katlanmış eğri, tek/çift geçişler ve faz 0,5. Her grup, kendi dilimindeki adayların formlarını doldurmalıdır. Formdaki kontrol listesi en sık görülen yanlış pozitif türlerini kapsamaktadır:
 
 - örten çift yıldız (V biçimi, tek/çift farkı, ikincil tutulma, aşırı derinlik),
 - yakındaki bir örten çiftin ışığının karışması,
 - aletsel sistematikler (momentum boşaltma, yörünge başı rampası, veri boşluğu kenarı),
 - yıldız değişkenliği.
 
-İki grubun da "gezegen adayı" dediği adaylar için merkez kayması (centroid) gibi hedef piksel düzeyindeki testler ayrıca yapılmaktadır. Bu testlerden geçen adaylar gerekirse ExoFOP-TESS'e CTOI olarak bildirilmektedir. Öğrencilerin herhangi bir platforma doğrudan bildirim yapmaması gerekmektedir.
+Grubun "gezegen adayı" dediği adaylar için merkez kayması (centroid) gibi hedef piksel düzeyindeki testler ayrıca yapılmaktadır. Bu testlerden geçen adaylar gerekirse ExoFOP-TESS'e CTOI olarak bildirilmektedir. Öğrencilerin herhangi bir platforma doğrudan bildirim yapmaması gerekmektedir.
 
 Sınıf sonunda üç ürün elde edilmektedir:
 
 1. Bir sektörün 2 dakikalık hedefleri için tek tip yöntemle üretilmiş aday kataloğu,
 2. Bilinen TOI'lerin bu hatla geri bulunma oranı,
-3. Az sayıda, iki kez incelenmiş ve belgelenmiş yeni aday (varsa).
+3. Az sayıda, incelenmiş ve belgelenmiş yeni aday (varsa).
 
 ## 8. Ortak sunucu kuralları
 
@@ -308,7 +308,7 @@ Her grup, bu depodan alınan **public bir fork** üzerinde çalışmakla yüküm
 1. Depo, grup sözcüsü tarafından GitHub'daki **Fork** düğmesiyle kendi hesabına kopyalanmalıdır. Fork'a `openmp-exoplanet-hunt-grupNN` adı verilmelidir (ör. `openmp-exoplanet-hunt-grup07`).
 2. Grup arkadaşları, sözcü tarafından **Settings → Collaborators** üzerinden depoya eklenmelidir.
 3. Depo her üye tarafından klonlanmalı; her üyenin çalışması kendi GitHub hesabıyla commit'lenip push edilmelidir. Görev dağılımı commit geçmişinden de izlenmektedir.
-4. Ana depoda bir düzeltme yapılması durumunda değişiklikler, fork sayfasındaki **Sync fork** düğmesiyle grup deposuna alınmalıdır.
+4. Ana depodaki düzeltmeler duyuruyla bildirilmektedir. Grubun değiştirdiği bir dosyaya (ör. `RAPOR.md`) ait küçük düzeltmeler elle uygulanmalıdır. Fork sayfasındaki **Sync fork** düğmesi yalnızca grubun değiştirmediği dosyalardaki düzeltmeler için kullanılmalıdır. Sync fork sırasında çakışma çıkarsa **Discard commits** seçeneği seçilmemelidir; bu seçenek grubun kendi commit'lerini silmektedir.
 
 Public bir deponun fork'u private yapılamamaktadır; bu nedenle grup depoları çalışma süresince herkese açıktır. Tüm fork'lar ana deponun **Forks** sayfasında listelenmekte; her fork'un ana depodan farkı GitHub'ın **Compare** görünümüyle izlenebilmektedir.
 
@@ -332,7 +332,7 @@ openmp-exoplanet-hunt-grupNN/            (forked from Omu-Ceng-Research/openmp-e
 │   ├── D_adaylar.csv                    D kümesi çıktısı (paralel)
 │   ├── adaylar_grupNN_s61.csv           gerçek dilim çıktısı
 │   └── prova_grupNN.csv                 sentetik sınıf provası çıktısı
-├── inceleme/                         ←  gruba atanan adayların doldurulmuş formları
+├── inceleme/                         ←  grubun kendi dilimindeki adayların doldurulmuş formları
 └── sekil/                            ←  ödevin şekillerine ek olarak raporda kullanılan grafikler
 ```
 
@@ -464,10 +464,10 @@ Aşağıdaki tablolar [`RAPOR.md`](RAPOR.md) şablonunda da yer almaktadır; tab
 
 **Tablo 9. İnceleme formları özeti**
 
-| TIC | Periyot (g) | Derinlik (ppm) | SDE | Bayraklar | Grubun kararı | Diğer grubun kararı |
-|---|---|---|---|---|---|---|
-| | | | | | | |
-| | | | | | | |
+| TIC | Periyot (g) | Derinlik (ppm) | SDE | Bayraklar | Grubun kararı |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
 
 **Tablo 10. Görev dağılımı**
 

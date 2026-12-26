@@ -168,7 +168,7 @@ for i, (d, fl) in enumerate(dur):
     f.arrow(752, y + 12, 760, y + 12, sw=0.8)
     f.box(762, y, 134, 24, d, fill=fl, size=10, mono=True, dash="3,2" if d == "zayif" else None)
 f.arrow(827, 156, 827, 205, sw=0.9)
-f.box(752, 205, 140, 36, "inceleme formu\n(iki grup bağımsız)", fill="g2", size=10)
+f.box(752, 205, 140, 36, "inceleme formu\n(adayı bulan grup)", fill="g2", size=10)
 f.arrow(752, 223, 642, 223, sw=0.9)
 f.box(480, 205, 160, 36, "öğretim üyesi onayı", fill="w", size=11)
 f.arrow(480, 223, 382, 223, sw=0.9)

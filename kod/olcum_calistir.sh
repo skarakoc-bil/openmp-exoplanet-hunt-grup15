@@ -1,6 +1,9 @@
+#!/usr/bin/env bash
 set -euo pipefail
+
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
+
 export OMP_PLACES="${OMP_PLACES:-cores}"
 export OMP_PROC_BIND="${OMP_PROC_BIND:-close}"
 export BENCH_CSV="${BENCH_CSV:-../sonuc/olcumler.csv}"
@@ -75,7 +78,8 @@ for CC_BIN in "${COMPILERS[@]}"; do
     done
 
     # Tablo 5: G3 ic + paralel detrend (Karp-Flatt: 2, 4, 8, P_fiz)
-    for p in 2 4 8 "$P_FIZ"; do
+    readarray -t KF_LIST < <(printf "%s\n" 2 4 8 "$P_FIZ" | sort -nu)
+    for p in "${KF_LIST[@]}"; do
         (( p <= P_FIZ )) || continue
         OMP_NUM_THREADS="$p" ./bls_ic_detrend -i G3-uzun.lcb -o "/tmp/ic_detrend_G3_p${p}.csv" \
             --olc --ref G3-uzun_seri.csv \
@@ -91,7 +95,18 @@ for CC_BIN in "${COMPILERS[@]}"; do
         done
     done
 
-    rm -f bls_z4_nosimd
+    # I5 Donanim topolojisi ekseni (G2-karisik uzerinde PLACES/BIND karsilastirmasi)
+    for pl in cores threads; do
+        for bd in close spread; do
+            [[ "$pl" == "$OMP_PLACES" && "$bd" == "$OMP_PROC_BIND" ]] && continue
+            OMP_PLACES="$pl" OMP_PROC_BIND="$bd" OMP_NUM_THREADS="$P_FIZ" \
+                ./bls_z4_taskloop -i G2-karisik.lcb -o "/tmp/topo_${pl}_${bd}.csv" \
+                --olc --ref G2-karisik_seri.csv \
+                || echo "UYARI: ${CC_BIN} topo ${pl}/${bd} dogru=0" >&2
+        done
+    done
+
+    rm -f bls_z4_nosimd /tmp/*_seri_olc.csv /tmp/bls_*_p*.csv /tmp/ic_detrend_*.csv /tmp/topo_*.csv
 done
 
 # Varsayilan GCC ikilisini tekrar birak
