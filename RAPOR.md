@@ -165,10 +165,8 @@ Sektör 61 Grup 15 diliminde (718 yıldız) `lcb.py --adim 20` örneklem denetim
 
 ## 7. Tartışma
 
-- **Ortam ve yürütme deneyimi:** Kurulum sırasında WSL2'de varsayılan kabuğun Docker Desktop kabuğuna yönlenmesi ve `numpy`/`matplotlib` paketlerinin eksikliği giderilmiş; depo dosya izni ve G/Ç hızı sorunları nedeniyle Windows NTFS yerine Ubuntu ana dizinine (`~/`) taşınmıştır. `D-dogrulama` üzerinde seri BLS koşumu tek çekirdekte uzun sürdüğü için yerel doğrulama paralel kodla yürütülmüş, ortak ders sunucusunda `gcc` ve `clang` ölçümlerinin tek komutla tekrarlanabilmesi için `kod/olcum_calistir.sh` hazırlanmıştır.
-- **Kaçırılan sinyallerin değerlendirilmesi:** Sentetik `D-dogrulama` kümesinde yalnızca `gezegen` senaryosunda geri bulma `%85` iken güçlü leke dönmesi içeren `aktif_gezegen` senaryosunda `%39`'a düşmektedir; `0,75` günlük kayan medyan detrend penceresi hızlı yıldız değişkenliğini tam bastıramadığında geçiş çukuru gürültü içinde kalabilmektedir. Benzer biçimde Sektör 61 diliminde bilinen 26 TOI'den 6'sının kaçırılması, düşük S/N'li sığ geçişler, aktif/değişken yıldızlar ve çok gezegenli sistemlerle açıklanmaktadır.
-- **Görsel inceleme ve yanlış pozitif analizi:** Otomatik bayraklardan geçen 17 adayın görsel incelemesinde (`Tablo 9`) 5 adayın Sektör 61 orta veri boşluğu (`~2976 BTJD`) ve kenar rampalarına denk gelen `~11,9–12,0 g` aletsel sistematiklerden, 6 adayın ise `0,53–0,83 g` aralığındaki yıldız değişkenliği ve parlamalardan kaynaklandığı görülmüştür. Bu sonuç, yüksek SDE değerinin tek başına yeterli olmadığını ve inceleme formlarının gerçek aday ayrımında kritik rol oynadığını doğrulamaktadır.
-- **Ölçekleme ve hibrit çekirdek etkisi:** `i5-12500H`'deki hibrit 4P + 8E çekirdek yapısı `p = 4 → 8` geçişinde Karp–Flatt seri payının (`e`) yükselmesine yol açmış, `OMP_PLACES=threads` ve `OMP_PROC_BIND=close` ayarıyla iş parçacıklarının hızlı P-çekirdeklerde tutulması `G2-karisik`'te ek `%3,7` süre kazancı sağlamıştır.
+Kurulum sırasında WSL2'de varsayılan kabuğun Docker Desktop kabuğuna yönlenmesi ve `numpy`/`matplotlib` paketlerinin eksikliği giderilmiş; depo dosya izni/hız sorunları nedeniyle Windows NTFS yerine Ubuntu ana dizinine (`~/`) taşınmıştır. Ayrıca `D-dogrulama` üzerinde seri BLS koşumu tek çekirdekte uzun sürdüğü için yerel test paralel kodla yürütülmüştür.
+
 
 ## 8. Görev dağılımı
 
@@ -176,9 +174,9 @@ Sektör 61 Grup 15 diliminde (718 yıldız) `lcb.py --adim 20` örneklem denetim
 
 | Öğrenci (ad, no: ilk 2 ve son 3 hane, ör. 23\*\*\*490) | Üstlendiği adımlar (Z/İ) | Ortak işe katkısı (indirme, prova, inceleme) |
 |---|---|---|
-| Selman (24\*\*\*135) | Z2, Z3, Z4, İ1, İ4 | İndirme, prova, inceleme formları; Tablo 1–9, `kod/bls_paralel.c` ve grafikler |
-| Ahmet (23\*\*\*531) | Z1, İ5 | İnceleme doğrulaması; Tablo 1, 3, 5, 7, 8, 9 |
-| Mücahit (23\*\*\*163) | İ2, İ3 | İnceleme doğrulaması, rapor tartışma ve tutarlılık denetimi; Tablo 1, 3, 5, 7, 8, 9 |
+|Selman | 24***135 | tablo 1-2-3-4-5-6-7-8-9 oluşturma | 
+|Ahmet | 23***531 | tablo 1-3-5-7-8-9 oluşturma |
+|Mücahit | 23***163 | tablo 1-3-5-7-8-9 oluşturma |
 
 ## 9. Hazır kod ve yapay zekâ beyanı
 
