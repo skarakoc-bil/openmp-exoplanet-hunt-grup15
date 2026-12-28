@@ -1,3 +1,4 @@
+```
 # Ötegezegen Avı: Grup 15 Raporu
 
 | Alan | Değer |
@@ -175,9 +176,10 @@ Kurulum sırasında WSL2'de varsayılan kabuğun Docker Desktop kabuğuna yönle
 | Öğrenci (ad, no: ilk 2 ve son 3 hane, ör. 23\*\*\*490) | Üstlendiği adımlar (Z/İ) | Ortak işe katkısı (indirme, prova, inceleme) |
 |---|---|---|
 |Selman | 24***135 | tablo 1-2-3-4-5-6-7-8-9 oluşturma | 
-|Ahmet | 23***531 | tablo 1-3-5-7-8-9 oluşturma |
-|Mücahit | 23***163 | tablo 1-3-5-7-8-9 oluşturma |
+|Ahmet | 23***531 | tablo 1-2-3-4-5-6-7-8-9 oluşturma |
+|Mücahit | 23***163 | tablo 1-2-3-4-5-6-7-8-9 oluşturma |
 
 ## 9. Hazır kod ve yapay zekâ beyanı
 
 Tablo 1-3-5 için deney föylerinden yardım alınmıştır. Tablo 2 ve 6 hem föy hem README.md hem de yapay zeka yardımı ile oluşturulmuştur. Tablo 4-7-8-9 için README.md ve yapay zekadan yardım alınmıştır.
+```
