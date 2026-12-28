@@ -1,4 +1,3 @@
-```
 # Ötegezegen Avı: Grup 15 Raporu
 
 | Alan | Değer |
@@ -182,4 +181,3 @@ Kurulum sırasında WSL2'de varsayılan kabuğun Docker Desktop kabuğuna yönle
 ## 9. Hazır kod ve yapay zekâ beyanı
 
 Tablo 1-3-5 için deney föylerinden yardım alınmıştır. Tablo 2 ve 6 hem föy hem README.md hem de yapay zeka yardımı ile oluşturulmuştur. Tablo 4-7-8-9 için README.md ve yapay zekadan yardım alınmıştır.
-```
